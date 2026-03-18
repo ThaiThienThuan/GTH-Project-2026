@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Tech Hub - Contact</title>
+  <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+  <header>
+    <h1>Green Tech Hub</h1>
+    <p>Technology for a Greener Future</p>
+  </header>
+
+  <main>
+    <section class="contact">
+      <h2>Liên hệ với chúng tôi</h2>
+      <form id="contactForm">
+        <label for="name">Họ tên</label>
+        <input type="text" id="name" name="name" placeholder="Họ tên" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Email" required>
+
+        <label for="message">Lời nhắn</label>
+        <textarea id="message" name="message" placeholder="Lời nhắn" rows="5"></textarea>
+
+        <button type="submit">Gửi</button>
+        <p id="formStatus"></p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    // Validation & feedback nhanh
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+
+      if(!name || !email) {
+        status.textContent = "Vui lòng điền Họ tên và Email!";
+        status.className = "error";
+        return;
+      }
+
+      // Giả lập gửi thành công
+      status.textContent = "Cảm ơn! Chúng tôi sẽ liên hệ sớm.";
+      status.className = "success";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
